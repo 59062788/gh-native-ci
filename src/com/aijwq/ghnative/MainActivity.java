@@ -1,6 +1,7 @@
 package com.aijwq.ghnative;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -32,6 +33,13 @@ public class MainActivity extends Activity {
         int tab = getIntent() != null ? getIntent().getIntExtra("tab", -1) : -1;
         if (tab >= 0 && tab < 4) Shell.switchTo(tab);
         root.addView(shell, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+    }
+
+    @Override
+    protected void onNewIntent(Intent it) {
+        super.onNewIntent(it);
+        setIntent(it);
+        if (!Api.token(this).isEmpty()) showMain();
     }
 
     @Override
