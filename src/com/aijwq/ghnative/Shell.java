@@ -135,6 +135,22 @@ final class Shell {
         outer.addView(toastTv, flp);
 
         switchTo(0);
+        final LinearLayout fBar = bar;
+        final LinearLayout fHead = head;
+        final FrameLayout fContent = content;
+        outer.post(() -> {
+            android.graphics.Rect r = new android.graphics.Rect();
+            if (outer.getRootWindowInsets() != null) {
+                outer.getRootWindowInsets().getSystemWindowInsetTop();
+                r.set(outer.getRootWindowInsets().getSystemWindowInsetTop(),
+                        outer.getRootWindowInsets().getSystemWindowInsetBottom(), 0, 0);
+            }
+            android.util.Log.i("GHATT", "outer=" + outer.getWidth() + "x" + outer.getHeight()
+                    + " head=" + fHead.getHeight() + " content=" + fContent.getHeight()
+                    + " bar=" + fBar.getHeight() + " barTop=" + fBar.getTop()
+                    + " insetsTop=" + r.left + " insetsBottom=" + r.top
+                    + " screen=" + act.getResources().getDisplayMetrics().heightPixels);
+        });
         return outer;
     }
 

@@ -143,6 +143,8 @@ final class AttendancePage implements Shell.Page {
         LinearLayout table = new LinearLayout(c);
         table.setOrientation(LinearLayout.VERTICAL);
 
+        int tableW = T.dp(c, 66) + days * T.dp(c, 24) + T.dp(c, 56);
+
         // 表头
         LinearLayout headRow = T.row(c);
         headRow.addView(nameCell("姓名", true), T.lp(T.dp(c, 66), -2));
@@ -152,7 +154,7 @@ final class AttendancePage implements Shell.Page {
             headRow.addView(h, T.lp(T.dp(c, 24), -2));
         }
         headRow.addView(T.tv(c, " 出勤", 10, T.MUT, true));
-        table.addView(headRow);
+        table.addView(headRow, T.lp(tableW, -2));
         Ui.gap(c, table, 4);
         table.addView(Ui.divider(c));
 
@@ -160,7 +162,7 @@ final class AttendancePage implements Shell.Page {
             JSONObject row = rows.optJSONObject(i);
             if (row == null) continue;
             LinearLayout tr = T.row(c);
-            LinearLayout.LayoutParams trp = T.lp(-1, -2);
+            LinearLayout.LayoutParams trp = T.lp(tableW, -2);
             trp.topMargin = T.dp(c, 6);
             tr.setLayoutParams(trp);
 
@@ -188,7 +190,6 @@ final class AttendancePage implements Shell.Page {
             table.addView(tr);
         }
         // 表格宽高显式给死：横向滚动容器里用 MATCH_PARENT 量出来会是 0，整张表会被裁没
-        int tableW = T.dp(c, 66) + days * T.dp(c, 24) + T.dp(c, 56);
         hsv.addView(table, new android.widget.FrameLayout.LayoutParams(tableW, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT));
         tableCard.addView(hsv);
         Ui.addCard(c, host, tableCard);
