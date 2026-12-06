@@ -1,0 +1,68 @@
+name: Android 原生自动截图
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 安装 Android SDK 组件
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;33.0.2" >/dev/null
+          echo "sdk ok"
+
+      - name: 编译测试包（指向副本）
+        run: |
+          chmod +x build-ci.sh
+          ./build-ci.sh gh-copy.aijwq.com dist/GH-Native-copy.apk
+
+      - name: 编译正式包（指向生产）
+        run: |
+          git checkout -- src/com/aijwq/ghnative/Api.java
+          ./build-ci.sh gh.aijwq.com dist/GH-Native-2.0.0.apk
+
+      - name: 开启 KVM 加速
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: 启动模拟器并截图
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            adb install -r dist/GH-Native-copy.apk
+            adb shell am start -n com.aijwq.ghnative/.MainActivity
+            sleep 6
+            python3 scripts/shoot.py
+
+      - name: 保存截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png
+          if-no-files-found: warn
+
+      - name: 保存安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: dist/*.apk
