@@ -187,11 +187,18 @@ final class TodayPage implements Shell.Page {
                     if (!cat.isEmpty()) tagRow.addView(T.chip(c, cat, T.PRIMARY_SOFT, T.PRIMARY));
                     JSONArray tags = o.optJSONArray("tags");
                     if (tags != null) {
-                        for (int i = 0; i < tags.length() && i < 3; i++) {
-                            TextView chip = T.chip(c, tags.optString(i), 0xFFF1F3F6, T.SUB);
+                        // 分类已经显示过了，同名标签不再重复出，避免出现「面板绑定 面板绑定」
+                        java.util.Set<String> seen = new java.util.HashSet<>();
+                        seen.add(cat);
+                        int shown = 0;
+                        for (int i = 0; i < tags.length() && shown < 3; i++) {
+                            String tg = tags.optString(i);
+                            if (tg == null || tg.isEmpty() || !seen.add(tg)) continue;
+                            TextView chip = T.chip(c, tg, 0xFFF1F3F6, T.SUB);
                             LinearLayout.LayoutParams cp = T.lp(-2, -2);
                             cp.leftMargin = T.dp(c, 5);
                             tagRow.addView(chip, cp);
+                            shown++;
                         }
                     }
                     String remark = o.optString("remark", "");

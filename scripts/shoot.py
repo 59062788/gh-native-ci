@@ -100,7 +100,7 @@ def main():
 
     shot("02-today")
     w, h = size()
-    y = h - int(h * 0.035)
+    y = int(h * 0.935)
     for i, name in enumerate(["03-attendance", "04-stats", "05-mine"]):
         x = int(w * (2 * (i + 1) + 1) / 8)
         sh(f"adb shell input tap {x} {y}")
