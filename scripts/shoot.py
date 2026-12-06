@@ -82,9 +82,15 @@ def main():
 
     tap(edits[0]["box"])
     sh("adb shell input text 98000001")
-    tap(edits[1]["box"])
+    time.sleep(0.6)
+    # 直接点第二个输入框经常被键盘挡住，用 TAB 切焦点更稳
+    sh("adb shell input keyevent 61")
+    time.sleep(0.4)
     sh("adb shell input text 123456")
-    time.sleep(0.5)
+    time.sleep(0.6)
+    # 收起键盘，避免盖住登录按钮
+    sh("adb shell input keyevent 4")
+    time.sleep(1)
 
     xml = dump()
     if not tap_text(xml, "登录"):
