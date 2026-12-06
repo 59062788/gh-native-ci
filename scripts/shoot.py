@@ -131,8 +131,14 @@ def main():
     time.sleep(6)
     shot("02-today")
 
+    print(sh("adb shell wm size; adb shell wm density").stdout)
     open_tab(1)
     shot("03-attendance")
+    print(sh("adb logcat -d -s GHATT | tail -5").stdout)
+    print("== 层级 ==")
+    for n in nodes(dump()):
+        if n["text"] in ("考勤", "今日", "统计", "我的", "姓名", "马超群"):
+            print(n["text"], n["box"])
     swipe_up(3)
     shot("04-attendance-table")
 

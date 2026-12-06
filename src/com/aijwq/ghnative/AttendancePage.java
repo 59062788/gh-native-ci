@@ -192,6 +192,16 @@ final class AttendancePage implements Shell.Page {
         hsv.addView(table, new android.widget.FrameLayout.LayoutParams(tableW, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT));
         tableCard.addView(hsv);
         Ui.addCard(c, host, tableCard);
+
+        android.util.Log.i("GHATT", "tableW=" + tableW + " days=" + days + " rows=" + rows.length()
+                + " tableChildren=" + table.getChildCount());
+        host.post(() -> android.util.Log.i("GHATT",
+                "hsv=" + hsv.getWidth() + "x" + hsv.getHeight()
+                        + " table=" + table.getWidth() + "x" + table.getHeight()
+                        + " card=" + tableCard.getWidth() + "x" + tableCard.getHeight()
+                        + " host=" + host.getWidth() + "x" + host.getHeight()
+                        + " firstRow=" + (table.getChildCount() > 0
+                        ? table.getChildAt(0).getWidth() + "x" + table.getChildAt(0).getHeight() : "-")));
     }
 
     private TextView nameCell(String text, boolean header) {
