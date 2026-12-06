@@ -72,6 +72,15 @@ def swipe_up(times=2):
         time.sleep(0.8)
 
 
+def tap_tab(idx):
+    """底部页签按坐标点（0今日/1考勤/2统计/3我的），比无障碍定位稳。"""
+    w, h = size()
+    x = int(w * (2 * idx + 1) / 8)
+    y = int(h * 0.90)
+    sh("adb shell input tap %d %d" % (x, y))
+    time.sleep(0.8)
+
+
 def main():
     time.sleep(3)
     shot("01-login")
@@ -96,22 +105,24 @@ def main():
     time.sleep(6)
     shot("02-today")
 
-    # 用无障碍文本定位页签，坐标会随系统栏高度漂移，不能写死
-    if tap_text("考勤"):
-        time.sleep(4)
-        shot("03-attendance")
-        swipe_up(3)
-        shot("04-attendance-table")
-    if tap_text("统计"):
-        time.sleep(4)
-        shot("05-stats")
-    if tap_text("我的"):
-        time.sleep(3)
-        shot("06-mine")
-    if tap_text("今日"):
-        time.sleep(3)
-        swipe_up(2)
-        shot("07-today-bottom")
+    tap_tab(1)
+    time.sleep(4)
+    shot("03-attendance")
+    swipe_up(3)
+    shot("04-attendance-table")
+
+    tap_tab(2)
+    time.sleep(4)
+    shot("05-stats")
+
+    tap_tab(3)
+    time.sleep(3)
+    shot("06-mine")
+
+    tap_tab(0)
+    time.sleep(3)
+    swipe_up(2)
+    shot("07-today-bottom")
 
 
 if __name__ == "__main__":

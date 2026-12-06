@@ -87,7 +87,7 @@ final class Shell {
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setBackgroundColor(Color.WHITE);
-        bar.setPadding(0, T.dp(a, 6), 0, T.dp(a, 14));
+        bar.setPadding(0, T.dp(a, 4), 0, T.dp(a, 8));
         for (int i = 0; i < TAB_NAMES.length; i++) {
             final int idx = i;
             LinearLayout item = new LinearLayout(a);
