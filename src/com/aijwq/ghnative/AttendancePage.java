@@ -108,22 +108,25 @@ final class AttendancePage implements Shell.Page {
         head.addView(T.tv(c, "左右滑动看完整月份，点姓名看当月汇总", 11, T.MUT, false));
         Ui.addCard(c, host, head);
 
-        // 图例
+        // 图例：紧凑排布，别让它占掉半屏（原来一人一行，把表格挤到屏幕外了）
         LinearLayout legendCard = Ui.section(c, "图例");
-        LinearLayout legend = new LinearLayout(c);
-        legend.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout line = null;
+        int i2 = 0;
         for (Map.Entry<String, String> e : codeLabel.entrySet()) {
-            LinearLayout r = T.row(c);
-            LinearLayout.LayoutParams rp = T.lp(-1, -2);
-            rp.topMargin = T.dp(c, 4);
-            TextView cell = cellView(e.getKey(), codeColor.get(e.getKey()));
-            r.addView(cell);
+            if (i2 % 4 == 0) {
+                line = T.row(c);
+                LinearLayout.LayoutParams rp = T.lp(-1, -2);
+                rp.topMargin = i2 == 0 ? 0 : T.dp(c, 6);
+                legendCard.addView(line, rp);
+            }
+            LinearLayout item = T.row(c);
+            item.addView(cellView(e.getKey(), codeColor.get(e.getKey())));
             LinearLayout.LayoutParams lp = T.lp(-2, -2);
-            lp.leftMargin = T.dp(c, 8);
-            r.addView(T.tv(c, e.getValue(), 12, T.SUB, false), lp);
-            legend.addView(r, rp);
+            lp.leftMargin = T.dp(c, 5);
+            item.addView(T.tv(c, e.getValue(), 11, T.SUB, false), lp);
+            line.addView(item, T.lp(0, -2, 1f));
+            i2++;
         }
-        legendCard.addView(legend);
         Ui.addCard(c, host, legendCard);
 
         if (rows == null || rows.length() == 0) {

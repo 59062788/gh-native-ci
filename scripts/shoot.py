@@ -107,6 +107,14 @@ def main():
         time.sleep(4)
         shot(name)
 
+    # 考勤页向下滚，确认表格本体渲染出来了
+    sh("adb shell input tap %d %d" % (int(w * 0.375), y))
+    time.sleep(3)
+    for _ in range(3):
+        sh("adb shell input swipe %d %d %d %d 300" % (w // 2, int(h * 0.75), w // 2, int(h * 0.35)))
+        time.sleep(0.6)
+    shot("07-attendance-table")
+
     # 再滚一下今日排班看下半部分
     sh("adb shell input tap %d %d" % (int(w * 0.125), y))
     time.sleep(3)

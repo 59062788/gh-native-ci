@@ -87,7 +87,7 @@ final class Shell {
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setBackgroundColor(Color.WHITE);
-        bar.setPadding(0, T.dp(a, 4), 0, T.dp(a, 6));
+        bar.setPadding(0, T.dp(a, 6), 0, T.dp(a, 14));
         for (int i = 0; i < TAB_NAMES.length; i++) {
             final int idx = i;
             LinearLayout item = new LinearLayout(a);
@@ -102,6 +102,7 @@ final class Shell {
             item.addView(dot, dlp);
 
             TextView label = T.tv(a, TAB_NAMES[i], 12, T.MUT, false);
+            label.setPadding(0, T.dp(a, 2), 0, T.dp(a, 2));
             item.addView(label);
             tabs.add(label);
 
