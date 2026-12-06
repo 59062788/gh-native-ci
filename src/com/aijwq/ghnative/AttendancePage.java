@@ -187,7 +187,9 @@ final class AttendancePage implements Shell.Page {
 
             table.addView(tr);
         }
-        hsv.addView(table);
+        // 表格宽高显式给死：横向滚动容器里用 MATCH_PARENT 量出来会是 0，整张表会被裁没
+        int tableW = T.dp(c, 66) + days * T.dp(c, 24) + T.dp(c, 56);
+        hsv.addView(table, new android.widget.FrameLayout.LayoutParams(tableW, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT));
         tableCard.addView(hsv);
         Ui.addCard(c, host, tableCard);
     }

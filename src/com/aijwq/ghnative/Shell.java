@@ -93,6 +93,8 @@ final class Shell {
             LinearLayout item = new LinearLayout(a);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
+            item.setClickable(true);
+            item.setFocusable(true);
 
             View dot = new View(a);
             GradientDrawable dg = T.round(T.MUT, T.dp(a, 2), 0);
@@ -106,17 +108,16 @@ final class Shell {
             item.addView(label);
             tabs.add(label);
 
-            item.setMinimumHeight(T.dp(a, 46));
             item.setOnClickListener(v -> {
                 android.util.Log.i("GHSHELL", "tabclick " + idx);
                 switchTo(idx);
             });
-            bar.addView(item, new LinearLayout.LayoutParams(0, T.dp(a, 46), 1f));
+            bar.addView(item, new LinearLayout.LayoutParams(0, T.dp(a, 52), 1f));
         }
         GradientDrawable topLine = new GradientDrawable();
         topLine.setColor(Color.WHITE);
         bar.setBackground(topLine);
-        root.addView(bar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(bar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, T.dp(a, 60)));
 
         // 全局提示条（自绘，不依赖 Toast 的系统权限）：放在最外层 FrameLayout 里做浮层
         toastTv = T.tv(a, "", 13, Color.WHITE, false);
