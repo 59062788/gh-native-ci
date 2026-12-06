@@ -87,12 +87,14 @@ final class Shell {
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setBackgroundColor(Color.WHITE);
-        bar.setPadding(0, T.dp(a, 4), 0, T.dp(a, 8));
+        bar.setPadding(0, 0, 0, 0);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
         for (int i = 0; i < TAB_NAMES.length; i++) {
             final int idx = i;
             LinearLayout item = new LinearLayout(a);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
+            item.setBaselineAligned(false);
             item.setClickable(true);
             item.setFocusable(true);
 
@@ -100,7 +102,7 @@ final class Shell {
             GradientDrawable dg = T.round(T.MUT, T.dp(a, 2), 0);
             dot.setBackground(dg);
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(T.dp(a, 16), T.dp(a, 3));
-            dlp.bottomMargin = T.dp(a, 4);
+            dlp.bottomMargin = T.dp(a, 5);
             item.addView(dot, dlp);
 
             TextView label = T.tv(a, TAB_NAMES[i], 12, T.MUT, false);
@@ -112,12 +114,12 @@ final class Shell {
                 android.util.Log.i("GHSHELL", "tabclick " + idx);
                 switchTo(idx);
             });
-            bar.addView(item, new LinearLayout.LayoutParams(0, T.dp(a, 52), 1f));
+            bar.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
         }
         GradientDrawable topLine = new GradientDrawable();
         topLine.setColor(Color.WHITE);
         bar.setBackground(topLine);
-        root.addView(bar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, T.dp(a, 60)));
+        root.addView(bar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, T.dp(a, 54)));
 
         // 全局提示条（自绘，不依赖 Toast 的系统权限）：放在最外层 FrameLayout 里做浮层
         toastTv = T.tv(a, "", 13, Color.WHITE, false);
