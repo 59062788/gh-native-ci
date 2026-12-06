@@ -91,34 +91,23 @@ final class Shell {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         for (int i = 0; i < TAB_NAMES.length; i++) {
             final int idx = i;
-            LinearLayout item = new LinearLayout(a);
-            item.setOrientation(LinearLayout.VERTICAL);
-            item.setGravity(Gravity.CENTER);
-            item.setBaselineAligned(false);
-            item.setClickable(true);
-            item.setFocusable(true);
-
-            View dot = new View(a);
-            GradientDrawable dg = T.round(T.MUT, T.dp(a, 2), 0);
-            dot.setBackground(dg);
-            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(T.dp(a, 16), T.dp(a, 3));
-            dlp.bottomMargin = T.dp(a, 5);
-            item.addView(dot, dlp);
-
-            TextView label = T.tv(a, TAB_NAMES[i], 12, T.MUT, false);
-            label.setPadding(0, T.dp(a, 2), 0, T.dp(a, 2));
-            item.addView(label);
-            tabs.add(label);
-
-            item.setOnClickListener(v -> {
+            TextView tab = T.tv(a, TAB_NAMES[i], 13, T.MUT, false);
+            tab.setGravity(Gravity.CENTER);
+            tab.setClickable(true);
+            tab.setHeight(T.dp(a, 52));
+            tab.setOnClickListener(v -> {
                 android.util.Log.i("GHSHELL", "tabclick " + idx);
                 switchTo(idx);
             });
-            bar.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+            tabs.add(tab);
+            bar.addView(tab, new LinearLayout.LayoutParams(0, T.dp(a, 52), 1f));
         }
         GradientDrawable topLine = new GradientDrawable();
         topLine.setColor(Color.WHITE);
         bar.setBackground(topLine);
+        View barLine = new View(a);
+        barLine.setBackgroundColor(T.LINE);
+        root.addView(barLine, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1));
         root.addView(bar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, T.dp(a, 54)));
 
         // 全局提示条（自绘，不依赖 Toast 的系统权限）：放在最外层 FrameLayout 里做浮层
