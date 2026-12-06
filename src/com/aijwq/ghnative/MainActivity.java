@@ -29,6 +29,8 @@ public class MainActivity extends Activity {
     void showMain() {
         root.removeAllViews();
         View shell = Shell.build(this);
+        int tab = getIntent() != null ? getIntent().getIntExtra("tab", -1) : -1;
+        if (tab >= 0 && tab < 4) Shell.switchTo(tab);
         root.addView(shell, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 

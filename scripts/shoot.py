@@ -73,6 +73,13 @@ def swipe_up(times=2):
 
 
 LABELS = ["今日", "考勤", "统计", "我的"]
+PKG = "com.aijwq.ghnative"
+
+
+def open_tab(idx):
+    """用启动参数指定页签，绕开触摸坐标在模拟器上的不确定性。"""
+    sh("adb shell am start -n %s/.MainActivity --ei tab %d -f 0x20000000" % (PKG, idx))
+    time.sleep(3.5)
 
 
 def tab_box(idx):
@@ -124,22 +131,18 @@ def main():
     time.sleep(6)
     shot("02-today")
 
-    tap_tab(1)
-    time.sleep(4)
+    open_tab(1)
     shot("03-attendance")
     swipe_up(3)
     shot("04-attendance-table")
 
-    tap_tab(2)
-    time.sleep(4)
+    open_tab(2)
     shot("05-stats")
 
-    tap_tab(3)
-    time.sleep(3)
+    open_tab(3)
     shot("06-mine")
 
-    tap_tab(0)
-    time.sleep(3)
+    open_tab(0)
     swipe_up(2)
     shot("07-today-bottom")
 
