@@ -106,8 +106,12 @@ final class Shell {
             item.addView(label);
             tabs.add(label);
 
-            item.setOnClickListener(v -> switchTo(idx));
-            bar.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            item.setMinimumHeight(T.dp(a, 46));
+            item.setOnClickListener(v -> {
+                android.util.Log.i("GHSHELL", "tabclick " + idx);
+                switchTo(idx);
+            });
+            bar.addView(item, new LinearLayout.LayoutParams(0, T.dp(a, 46), 1f));
         }
         GradientDrawable topLine = new GradientDrawable();
         topLine.setColor(Color.WHITE);

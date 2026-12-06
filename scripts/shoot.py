@@ -72,13 +72,32 @@ def swipe_up(times=2):
         time.sleep(0.8)
 
 
+LABELS = ["今日", "考勤", "统计", "我的"]
+
+
+def tab_box(idx):
+    """在 dump 里找页签文字，返回可点区域（取其所在节点与本行高度合并）。"""
+    label = LABELS[idx]
+    for n in nodes(dump()):
+        if n["text"] == label:
+            return n["box"]
+    return None
+
+
 def tap_tab(idx):
-    """底部页签按坐标点（0今日/1考勤/2统计/3我的），比无障碍定位稳。"""
+    """优先用无障碍坐标点页签，找不到就按比例兜底。"""
+    box = tab_box(idx)
     w, h = size()
-    x = int(w * (2 * idx + 1) / 8)
-    y = int(h * 0.90)
-    sh("adb shell input tap %d %d" % (x, y))
-    time.sleep(0.8)
+    if box:
+        print("tab", LABELS[idx], "box", box)
+        tap(box)
+    else:
+        print("tab", LABELS[idx], "未定位，用比例兜底")
+        x = int(w * (2 * idx + 1) / 8)
+        for r in (0.93, 0.90, 0.95):
+            sh("adb shell input tap %d %d" % (x, int(h * r)))
+            time.sleep(0.8)
+    sh("adb logcat -d -s GHSHELL | tail -3")
 
 
 def main():
