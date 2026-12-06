@@ -77,7 +77,7 @@ final class ProfilePage implements Shell.Page {
         Ui.addCard(c, host, act);
 
         LinearLayout about = Ui.section(c, "关于");
-        about.addView(Ui.kv(c, "客户端", "原生安卓 2.0.0", false));
+        about.addView(Ui.kv(c, "客户端", "原生安卓 2.0.1", false));
         Ui.gap(c, about, 6);
         about.addView(Ui.kv(c, "服务器", "gh.aijwq.com", false));
         Ui.gap(c, about, 6);

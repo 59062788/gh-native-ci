@@ -30,7 +30,7 @@ jobs:
       - name: 编译正式包（指向生产）
         run: |
           git checkout -- src/com/aijwq/ghnative/Api.java
-          ./build-ci.sh gh.aijwq.com dist/GH-Native-2.0.0.apk
+          ./build-ci.sh gh.aijwq.com dist/GH-Native-2.0.1.apk
 
       - name: 开启 KVM 加速
         run: |

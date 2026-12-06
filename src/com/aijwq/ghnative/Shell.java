@@ -43,6 +43,7 @@ final class Shell {
     static View build(Activity a) {
         ctx = a.getApplicationContext();
         act = a;
+        tabs.clear();
         LinearLayout root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(T.BG);
@@ -64,7 +65,7 @@ final class Shell {
         tlp.leftMargin = T.dp(a, 10);
         head.addView(titleTv, tlp);
 
-        TextView ver = T.tv(a, "原生 2.0.0", 10, 0xCCFFFFFF, false);
+        TextView ver = T.tv(a, "原生 2.0.1", 10, 0xCCFFFFFF, false);
         head.addView(ver);
 
         root.addView(head, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -126,22 +127,6 @@ final class Shell {
         outer.addView(toastTv, flp);
 
         switchTo(0);
-        final LinearLayout fBar = bar;
-        final LinearLayout fHead = head;
-        final FrameLayout fContent = content;
-        outer.post(() -> {
-            android.graphics.Rect r = new android.graphics.Rect();
-            if (outer.getRootWindowInsets() != null) {
-                outer.getRootWindowInsets().getSystemWindowInsetTop();
-                r.set(outer.getRootWindowInsets().getSystemWindowInsetTop(),
-                        outer.getRootWindowInsets().getSystemWindowInsetBottom(), 0, 0);
-            }
-            android.util.Log.i("GHATT", "outer=" + outer.getWidth() + "x" + outer.getHeight()
-                    + " head=" + fHead.getHeight() + " content=" + fContent.getHeight()
-                    + " bar=" + fBar.getHeight() + " barTop=" + fBar.getTop()
-                    + " insetsTop=" + r.left + " insetsBottom=" + r.top
-                    + " screen=" + act.getResources().getDisplayMetrics().heightPixels);
-        });
         return outer;
     }
 
